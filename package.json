@@ -10,11 +10,13 @@
     "dev": "nodemon",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "docker:dev": "docker-compose up --build",
+    "docker:down": "docker-compose down"
   },
   "dependencies": {
     "@prisma/client": "^7.4.0",
-    "bcrypt": "^6.0.0",
+    "bcrypt": "^5.1.0",
     "cors": "^2.8.5",
     "dotenv": "^16.0.3",
     "express": "^5.1.0",
@@ -23,7 +25,7 @@
     "joi": "^18.0.2",
     "jsonwebtoken": "^9.0.0",
     "morgan": "^1.10.0",
-    "prisma": "^6.19.2"
+    "prisma": "^7.4.0"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
@@ -35,9 +37,6 @@
     "nodemon": "^3.1.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
-  },
-  "prisma": {
-    "schema": "prisma/schema.prisma"
   },
   "nodemonConfig": {
     "watch": [

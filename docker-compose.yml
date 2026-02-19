@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: haple_postgres
+    environment:
+      POSTGRES_USER: haple_user
+      POSTGRES_PASSWORD: haple_password
+      POSTGRES_DB: haple_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U haple_user -d haple_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: haple_backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://haple_user:haple_password@postgres:5432/haple_db
+      JWT_SECRET: your-very-strong-secret-key-at-least-32-chars
+      JWT_EXPIRES_IN: 7d
+      BCRYPT_ROUNDS: 10
+      FRONTEND_URL: http://localhost:5173
+    volumes:
+      - ./src:/app/src
+      - ./prisma:/app/prisma
+    command: sh -c "npx prisma migrate dev --name init && npm run dev"
+
+volumes:
+  postgres_data:
