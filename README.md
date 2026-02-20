@@ -280,40 +280,50 @@ curl -X POST http://localhost:3000/api/businesses \
 ## 11. Folder structure
 
 ```
-src/
-├── config/
-│   ├── database.js          # Prisma client instance
-│   └── environment.js       # Env validation
-├── controllers/
-│   ├── authController.js
-│   ├── businessController.js
-│   └── analyticsController.js
-├── middleware/
-│   ├── auth.js              # JWT verification
-│   ├── validation.js        # Joi validation
-│   ├── rateLimiter.js
-│   └── errorHandler.js
-├── models/                  # Prisma schema file reference
-├── routes/
-│   ├── authRoutes.js
-│   ├── businessRoutes.js
-│   └── analyticsRoutes.js
-├── services/
-│   ├── authService.js
-│   ├── businessService.js
-│   └── analyticsService.js
-├── utils/
-│   ├── jwt.js
-│   ├── password.js
-│   └── constants.js
-├── validations/
-│   ├── authValidation.js
-│   ├── businessValidation.js
-│   └── analyticsValidation.js
-└── app.js
-server.ts
-prisma/
-└── schema.prisma
+haple-backend/
+├── src/
+│   ├── config/
+│   │   ├── database.ts          # Prisma client instance
+│   │   └── environment.ts       # Environment variables validation
+│   ├── controllers/
+│   │   ├── authController.ts    # Register, login
+│   │   ├── businessController.ts # CRUD for businesses
+│   │   └── analyticsController.ts # Track views, clicks, shares
+│   ├── middleware/
+│   │   ├── auth.ts              # JWT verification
+│   │   ├── validation.ts        # Request validation using Joi
+│   │   ├── rateLimiter.ts       # Rate limiting
+│   │   └── errorHandler.ts      # Global error handling
+│   ├── routes/
+│   │   ├── authRoutes.ts
+│   │   ├── businessRoutes.ts
+│   │   └── analyticsRoutes.ts
+│   ├── services/                # Business logic layer (optional)
+│   │   ├── authService.ts
+│   │   ├── businessService.ts
+│   │   └── analyticsService.ts
+│   ├── utils/
+│   │   ├── jwt.ts               # JWT helpers
+│   │   ├── password.ts          # Hashing/comparison
+│   │   └── constants.ts         # App constants
+│   ├── validations/
+│   │   ├── authValidation.ts
+│   │   ├── businessValidation.ts
+│   │   └── analyticsValidation.ts
+│   ├── app.ts                   # Express app setup
+│   └── server.ts                # Entry point
+├── prisma/
+│   ├── schema.prisma            # Database schema
+│   └── migrations/              # Auto-generated migration files
+├── dist/                        # Compiled JavaScript (generated)
+├── .env                         # Environment variables
+├── .env.example                 # Example environment variables
+├── .dockerignore
+├── Dockerfile
+├── docker-compose.yml
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
 
 ---
