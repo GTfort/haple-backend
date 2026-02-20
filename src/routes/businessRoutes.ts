@@ -13,12 +13,14 @@ import { createBusinessSchema, updateBusinessSchema } from '../validations/busin
 
 const router = Router();
 
+// Protected routes
+router.get('/me', authenticate, getMyBusiness);
+
 // Public routes
 router.get('/', getBusinesses);
 router.get('/:id', getBusinessById);
 
-// Protected routes
-router.get('/me', authenticate, getMyBusiness);
+// More protected routes
 router.post('/', authenticate, validate(createBusinessSchema), createBusiness);
 router.put('/:id', authenticate, validate(updateBusinessSchema), updateBusiness);
 router.delete('/:id', authenticate, deleteBusiness);
