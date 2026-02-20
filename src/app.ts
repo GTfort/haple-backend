@@ -47,16 +47,17 @@ app.use('/api/businesses', businessRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
 // 404 handler
-app.use((req, res) => {
+app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
 // Global error handler (must be last)
 app.use(errorHandler);
+
 
 export default app;
